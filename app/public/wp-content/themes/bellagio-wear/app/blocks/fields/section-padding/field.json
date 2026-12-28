@@ -1,0 +1,17 @@
+{
+  "name": "section_padding",
+  "attributes": [
+    {
+      "id": "section_padding",
+      "type": "select",
+      "label": "Section Padding",
+      "default": ["p-clamp-y"],
+      "multiple": true,
+      "allowNull": true,
+      "populate": {
+        "type": "custom",
+        "custom": "sectionPadding"
+      }
+    }
+  ]
+}

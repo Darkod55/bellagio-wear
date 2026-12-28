@@ -1,0 +1,128 @@
+/**
+ * Base typography
+ */
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+
+  p, ul, ol {
+    margin-bottom: 1rem;
+  }
+
+  /**
+   * Undo Tailwind Preflight's `list-style: none` on all lists so content lists (core/list) keep bullets/numbers. Navigation menus stay unstyled via nav.css.
+   */
+  ul {
+    list-style-type: disc;
+    padding-left: 1.5em;
+  }
+
+  ol {
+    list-style-type: decimal;
+    padding-left: 1.5em;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6, p, ul, ol):last-child {
+    margin-bottom: 0 !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  h2, .h2,
+  h3, .h3,
+  h4, .h4 {
+    font-weight: 500;
+  }
+
+  /**
+   * Sizes come from variables.css. Do not set font-size on headings in
+   * templates or blocks; the level is the size. `.h1`–`.h6` apply a level
+   * to another element. `lead` on a heading steps that level up.
+   */
+  h1, .h1 {
+    --heading-size: var(--font-size-h1);
+    font-size: var(--heading-size);
+    line-height: 1.05;
+  }
+
+  h2, .h2 {
+    --heading-size: var(--font-size-h2);
+    font-size: var(--heading-size);
+    line-height: 1.08;
+  }
+
+  h3, .h3 {
+    --heading-size: var(--font-size-h3);
+    font-size: var(--heading-size);
+    line-height: 1.15;
+  }
+
+  h4, .h4 {
+    --heading-size: var(--font-size-h4);
+    font-size: var(--heading-size);
+  }
+
+  h5, .h5 {
+    --heading-size: var(--font-size-h5);
+    font-size: var(--heading-size);
+  }
+
+  h6, .h6 {
+    --heading-size: var(--font-size-h6);
+    font-size: var(--heading-size);
+  }
+
+  :is(h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6).lead {
+    font-size: calc(var(--heading-size) * var(--font-lead-scale, 1.12));
+  }
+
+  /**
+   * Copy that should sit just above body text. Not for headings.
+   */
+  .lead:not(h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6) {
+    font-size: var(--font-size-lead);
+    line-height: 1.6;
+  }
+
+  /**
+   * H1 + Fraunces toggle (`font-fraunces` from Blockstudio extension).
+   * Weight only — size and line-height stay on the heading scale.
+   */
+  h1.font-fraunces,
+  .h1.font-fraunces {
+    font-weight: 700;
+  }
+
+  /**
+   * WordPress text-alignment classes (`has-text-align-*`).
+   */
+  .has-text-align-center { text-align: center; }
+  .has-text-align-left { text-align: left; }
+  .has-text-align-right { text-align: right; }
+}
+
+/**
+ * Body text sizes from the typography field's `text_size` select
+ */
+@layer components {
+  .fs-xs { font-size: var(--font-size-xs); }
+  .fs-sm { font-size: var(--font-size-sm); }
+  .fs-base { font-size: var(--font-size-base); }
+  .fs-lead { font-size: var(--font-size-lead); }
+
+  /**
+   * Tagline — 18px uppercase dark-gray label (typography field `text_size`).
+   */
+  .fs-tagline {
+    font-size: var(--font-size-tagline);
+    text-transform: uppercase;
+    color: var(--color-dark-gray);
+  }
+}
