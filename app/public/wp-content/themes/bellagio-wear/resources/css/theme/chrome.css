@@ -1,0 +1,243 @@
+/**
+ * Shared header, footer and page shell for Bellagio Wear.
+ * Tokens only.
+ */
+
+.site-shell {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--width-shell);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+.site-header {
+  position: relative;
+  z-index: 40;
+  background-color: var(--color-white);
+  color: var(--color-ink);
+}
+
+.site-header--overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  background-color: transparent;
+  color: var(--color-white);
+}
+
+.site-header__bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: var(--spacing-header);
+  column-gap: var(--spacing-nav-gap);
+}
+
+.site-header__start,
+.site-header__end,
+.site-header__actions,
+.site-header__nav .site-nav__list,
+.site-footer__list {
+  display: flex;
+  align-items: center;
+}
+
+.site-header__start {
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.site-header__end {
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.site-header__brand {
+  justify-self: center;
+}
+
+.site-header__nav .site-nav__list,
+.site-header__actions,
+.site-footer__list {
+  gap: var(--spacing-nav-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header__nav .nav-link,
+.site-header__action,
+.site-header__menu-btn,
+.site-header__bag-phone,
+.site-footer__list .nav-link {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  color: inherit;
+}
+
+.site-header__menu-btn,
+.site-header__action,
+.site-header__search-submit {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.site-header__menu-btn,
+.site-header__bag-phone {
+  display: none;
+}
+
+.site-header__search {
+  display: none;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  padding-bottom: 1rem;
+}
+
+.site-header__search.is-open,
+.site-header__search--noscript {
+  display: flex;
+}
+
+.site-header__search-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.site-header__search-input {
+  flex: 1 1 12rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-field);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.site-header--overlay .site-header__search-input {
+  border-bottom-color: var(--color-white);
+}
+
+.site-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: auto;
+  background-color: var(--color-white);
+  color: var(--color-ink);
+}
+
+.site-menu.is-open {
+  display: block;
+}
+
+.site-menu__bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: var(--spacing-header);
+}
+
+.site-menu__bar .site-header__bag-phone {
+  justify-self: end;
+}
+
+.site-menu__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-menu__list .menu-item {
+  display: block;
+  width: 100%;
+}
+
+.site-menu__list .nav-link {
+  font-family: var(--font-display);
+  font-size: var(--text-menu-phone);
+  line-height: var(--text-menu-phone--line-height);
+  color: inherit;
+}
+
+.site-menu__secondary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.site-menu__secondary .nav-link {
+  font-size: var(--text-sm);
+}
+
+.site-footer {
+  margin-top: var(--spacing-footer-before);
+  border-top: 1px solid var(--color-line);
+  background-color: var(--color-white);
+  color: var(--color-ink);
+}
+
+.site-footer__inner {
+  padding-block: var(--spacing-footer-inside);
+}
+
+.site-footer__columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem var(--spacing-nav-gap);
+  margin-top: 2rem;
+}
+
+.site-footer__heading {
+  margin: 0 0 0.75rem;
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: var(--text-sm--line-height);
+}
+
+.site-footer__list {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+@media (width < 51.25rem) {
+  .site-header__nav,
+  .site-header__actions {
+    display: none;
+  }
+
+  .site-header__menu-btn,
+  .site-header__bag-phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .site-footer__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+body.menu-open {
+  overflow: hidden;
+}

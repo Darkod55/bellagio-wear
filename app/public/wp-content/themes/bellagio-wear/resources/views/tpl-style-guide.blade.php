@@ -198,6 +198,38 @@
       </x-disclosure>
     </section>
 
+    <section class="style-guide__section" aria-labelledby="sg-card">
+      <x-heading id="sg-card" level="h2" size="h2">Product card and grid</x-heading>
+      @php
+        $styleGuideProducts = [];
+
+        if (function_exists('wc_get_products')) {
+          $styleGuideProducts = wc_get_products([
+            'status' => 'publish',
+            'limit' => 8,
+            'orderby' => 'date',
+            'order' => 'DESC',
+            'return' => 'objects',
+          ]);
+        }
+      @endphp
+
+      @if ($styleGuideProducts !== [])
+        <x-product-grid>
+          @foreach ($styleGuideProducts as $index => $styleGuideProduct)
+            @if ($styleGuideProduct instanceof \WC_Product)
+              <li>
+                <x-product-card :product="$styleGuideProduct" :eager="$index === 0" />
+              </li>
+            @endif
+          @endforeach
+        </x-product-grid>
+      @else
+        <p class="style-guide__meta">Publish products to preview the card and grid.</p>
+        <x-product-image alt="Missing product photo" />
+      @endif
+    </section>
+
     <section class="style-guide__section" aria-labelledby="sg-image">
       <x-heading id="sg-image" level="h2" size="h2">Product image</x-heading>
       <div class="style-guide__images">

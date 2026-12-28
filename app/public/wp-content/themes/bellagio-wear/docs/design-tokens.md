@@ -71,6 +71,8 @@ Tokens:
 | `text-product` | 36–46px | 1.05 | Product name on the product page |
 | `text-h1` | 40–64px | 1 | Page titles |
 | `text-wordmark` | 23–32px | 1.375 | Brand name |
+| `text-wordmark-footer` | 26px | 1.2 | Footer wordmark |
+| `text-menu-phone` | 38px | 1.15 | Phone menu links |
 
 `--text-*: initial` removes default Tailwind sizes other than the tokens above.
 
@@ -84,6 +86,18 @@ Tokens:
 | `--spacing-gutter` | `clamp(1rem, 1.67vw, 1.5rem)` |
 | `--spacing-section` | `clamp(5rem, 8.33vw, 7.5rem)` |
 | `--ease-brand` | `cubic-bezier(0.2, 0.7, 0.2, 1)` |
+| `--spacing-header` | `4.5rem` (72px) |
+| `--spacing-nav-gap` | `1.75rem` (28px) |
+| `--spacing-card` | `0.875rem` (14px). Gap under the card image. |
+| `--spacing-grid-min` | `18.75rem` (300px) |
+| `--spacing-grid-x` | `0.5rem` (8px) |
+| `--spacing-grid-y` | `2.5rem` (40px) |
+| `--spacing-grid-y-shop` | `3.5rem` (56px) |
+| `--spacing-grid-x-phone` | `0.25rem` (4px) |
+| `--spacing-grid-y-phone` | `2rem` (32px) |
+| `--spacing-footer-before` | `7.5rem` (120px) |
+| `--spacing-footer-inside` | `3rem` (48px) |
+| `--width-shell` | `120rem` (1920px). Cap for padded chrome and grids. |
 
 `--radius-*: initial` and `--shadow-*: initial` keep corners square and surfaces flat.
 
@@ -106,14 +120,16 @@ Anonymous Blade components in `resources/views/components/`. Extra attributes pa
 
 | Component | Role |
 | --- | --- |
-| `x-wordmark` | “Bellagio Wear” in Forum at `text-wordmark`, linked home, inherits colour |
+| `x-wordmark` | “Bellagio Wear” in Forum at `text-wordmark`, linked home, inherits colour. `size="footer"` uses `text-wordmark-footer`. |
 | `x-heading` | `level` h1–h3 and visual `size` h1, h2, h3, or product |
 | `x-button` | `<a>` or `<button>`. Ink fill, white `text-button`, 56px high, ink-soft hover, optional full width, disabled and loading |
 | `x-text-link` | Underlined text link |
 | `x-field` | Muted 14px label, 44px control, bottom border only. Input, select, textarea, help, error with `aria-describedby` |
 | `x-size-option` | 48px, 1px field border. Selected: ink fill, white text. Sold out: disabled, hairline border, disabled text, line-through |
 | `x-disclosure` | Native `<details>`, 52px summary, hairline on top, plus that rotates 45° when open |
-| `x-product-image` | 4:5, stone background, `object-fit: cover`, required alt, explicit width and height. Hover scale 1.025 over 900ms with `ease-brand` |
+| `x-product-image` | 4:5, stone background, `object-fit: cover`, required alt, explicit width and height. Hover scale 1.025 over 900ms with `ease-brand`. Accepts an attachment ID, registered size, `sizes`, loading and fetch priority. |
+| `x-product-card` | Whole card is one link: 4:5 image, name, WooCommerce price, muted colour names or “Sold out”. |
+| `x-product-grid` | `repeat(auto-fill, minmax(300px, 1fr))`. Phone: 2 columns. `shop` uses the 56px shop row gap. |
 
 Alpine is not required for these components.
 

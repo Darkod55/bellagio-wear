@@ -48,6 +48,11 @@
     text-decoration: none;
   }
 
+  .wordmark--footer {
+    font-size: var(--text-wordmark-footer);
+    line-height: var(--text-wordmark-footer--line-height);
+  }
+
   .heading {
     margin: 0;
     color: inherit;
@@ -313,7 +318,20 @@
     overflow: hidden;
     width: 100%;
     aspect-ratio: 4 / 5;
+    margin: 0;
     background-color: var(--color-stone);
+  }
+
+  .product-image--square {
+    aspect-ratio: 1 / 1;
+  }
+
+  .product-image--wide {
+    aspect-ratio: 8 / 5;
+  }
+
+  .product-image--hero {
+    aspect-ratio: 16 / 9;
   }
 
   .product-image__img,
@@ -342,7 +360,7 @@
   .style-guide {
     box-sizing: border-box;
     width: 100%;
-    max-width: 72rem;
+    max-width: var(--width-shell);
     margin-inline: auto;
     padding: var(--spacing-section) var(--spacing-gutter);
     overflow-wrap: anywhere;

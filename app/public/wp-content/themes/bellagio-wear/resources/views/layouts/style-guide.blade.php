@@ -19,9 +19,13 @@
         {{ __('Skip to content', 'sage') }}
       </a>
 
+      @include('sections.header')
+
       <main id="main" class="main">
         @yield('content')
       </main>
+
+      @include('sections.footer')
     </div>
 
     @php(do_action('get_footer'))

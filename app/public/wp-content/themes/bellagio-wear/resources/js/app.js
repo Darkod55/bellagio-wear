@@ -4,6 +4,70 @@ import { registerDistributorFinder } from './distributor-finder';
 window.Alpine = Alpine;
 
 document.addEventListener('alpine:init', () => {
+  Alpine.data('siteHeader', () => ({
+    menuOpen: false,
+    searchOpen: false,
+
+    openMenu() {
+      this.menuOpen = true;
+      this.searchOpen = false;
+      document.body.classList.add('menu-open');
+      this.$nextTick(() => {
+        this.focusables()[0]?.focus();
+      });
+    },
+
+    closeMenu() {
+      if (! this.menuOpen) {
+        return;
+      }
+
+      this.menuOpen = false;
+      document.body.classList.remove('menu-open');
+      this.$nextTick(() => {
+        this.$refs.menuButton?.focus();
+      });
+    },
+
+    toggleSearch() {
+      this.searchOpen = ! this.searchOpen;
+
+      if (this.searchOpen) {
+        this.$nextTick(() => this.$refs.searchField?.focus());
+      }
+    },
+
+    focusables() {
+      const panel = this.$refs.menuPanel;
+
+      if (! panel) {
+        return [];
+      }
+
+      return [...panel.querySelectorAll('a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => ! el.hasAttribute('disabled') && el.getClientRects().length > 0);
+    },
+
+    trapFocus(event) {
+      const items = this.focusables();
+
+      if (items.length === 0) {
+        return;
+      }
+
+      const first = items[0];
+      const last = items[items.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (! event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    },
+  }));
+
   registerDistributorFinder(Alpine);
 
   Alpine.data('testimonials', (count = 1) => ({
