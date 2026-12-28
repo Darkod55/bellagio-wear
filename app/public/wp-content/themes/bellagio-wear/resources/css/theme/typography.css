@@ -1,10 +1,16 @@
 /**
- * Base typography
+ * Base typography — Bellagio Wear
  */
 
 @layer base {
   body {
+    background-color: var(--color-white);
+    color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: var(--text-sm--line-height);
+    font-synthesis: none;
   }
 
   p, ul, ol {
@@ -29,75 +35,26 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: normal;
     margin-bottom: 1.5rem;
-    line-height: 1.2;
   }
 
-  h2, .h2,
-  h3, .h3,
-  h4, .h4 {
-    font-weight: 500;
-  }
-
-  /**
-   * Sizes come from variables.css. Do not set font-size on headings in
-   * templates or blocks; the level is the size. `.h1`–`.h6` apply a level
-   * to another element. `lead` on a heading steps that level up.
-   */
   h1, .h1 {
-    --heading-size: var(--font-size-h1);
-    font-size: var(--heading-size);
-    line-height: 1.05;
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
   }
 
   h2, .h2 {
-    --heading-size: var(--font-size-h2);
-    font-size: var(--heading-size);
-    line-height: 1.08;
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
   }
 
-  h3, .h3 {
-    --heading-size: var(--font-size-h3);
-    font-size: var(--heading-size);
-    line-height: 1.15;
-  }
-
-  h4, .h4 {
-    --heading-size: var(--font-size-h4);
-    font-size: var(--heading-size);
-  }
-
-  h5, .h5 {
-    --heading-size: var(--font-size-h5);
-    font-size: var(--heading-size);
-  }
-
-  h6, .h6 {
-    --heading-size: var(--font-size-h6);
-    font-size: var(--heading-size);
-  }
-
-  :is(h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6).lead {
-    font-size: calc(var(--heading-size) * var(--font-lead-scale, 1.12));
-  }
-
-  /**
-   * Copy that should sit just above body text. Not for headings.
-   */
-  .lead:not(h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6) {
-    font-size: var(--font-size-lead);
-    line-height: 1.6;
-  }
-
-  /**
-   * H1 + Fraunces toggle (`font-fraunces` from Blockstudio extension).
-   * Weight only — size and line-height stay on the heading scale.
-   */
-  h1.font-fraunces,
-  .h1.font-fraunces {
-    font-weight: 700;
+  h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
   }
 
   /**
@@ -109,7 +66,7 @@
 }
 
 /**
- * Body text sizes from the typography field's `text_size` select
+ * Inherited Kogler text-size field classes. Out of scope for phase 1.
  */
 @layer components {
   .fs-xs { font-size: var(--font-size-xs); }
@@ -117,12 +74,13 @@
   .fs-base { font-size: var(--font-size-base); }
   .fs-lead { font-size: var(--font-size-lead); }
 
-  /**
-   * Tagline — 18px uppercase dark-gray label (typography field `text_size`).
-   */
   .fs-tagline {
     font-size: var(--font-size-tagline);
-    text-transform: uppercase;
-    color: var(--color-dark-gray);
+    color: var(--color-muted);
+  }
+
+  .lead:not(h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6) {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
   }
 }

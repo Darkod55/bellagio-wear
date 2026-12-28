@@ -1,42 +1,51 @@
-<p align="center">
-  <a href="https://roots.io/sage/"><img alt="Sage" src="https://cdn.roots.io/app/uploads/logo-sage.svg" height="100"></a>
-</p>
+# Bellagio Wear
 
-<p align="center">
-  <a href="https://packagist.org/packages/roots/sage"><img alt="Packagist Installs" src="https://img.shields.io/packagist/dt/roots/sage?label=projects%20created&colorB=2b3072&colorA=525ddc&style=flat-square"></a>
-  <a href="https://github.com/roots/sage/actions/workflows/main.yml"><img alt="Build Status" src="https://img.shields.io/github/actions/workflow/status/roots/sage/main.yml?branch=main&logo=github&label=CI&style=flat-square"></a>
-  <a href="https://twitter.com/rootswp"><img alt="Follow Roots" src="https://img.shields.io/badge/follow%20@rootswp-1da1f2?logo=twitter&logoColor=ffffff&message=&style=flat-square"></a>
-  <a href="https://github.com/sponsors/roots"><img src="https://img.shields.io/badge/sponsor%20roots-525ddc?logo=github&style=flat-square&logoColor=ffffff&message=" alt="Sponsor Roots"></a>
-</p>
+Sage theme for the Bellagio Wear clothing shop (WooCommerce). Phase 1 sets the brand layer: fonts, tokens, base styles, a small set of Blade components, and an administrator style guide.
 
-# Sage
+The theme still contains templates, scripts, and docs from an earlier Kogler site. Those leftovers are out of scope for this phase.
 
-**Advanced hybrid WordPress starter theme with Laravel Blade and Tailwind CSS**
+## Stack
 
-- 🔧 Clean, efficient theme templating with Laravel Blade
-- ⚡️ Modern front-end development workflow powered by Vite
-- 🎨 Out of the box support for Tailwind CSS
-- 🚀 Harness the power of Laravel with [Acorn integration](https://github.com/roots/acorn)
-- 📦 Block editor support built-in
+- Sage 11.2.1, PHP ≥ 8.3, Acorn 6
+- Vite 8, Tailwind CSS 4 (`resources/css/app.css` + `resources/css/theme/variables.css`)
+- Alpine.js 3
+- Blade components in `resources/views/components/`
 
-Sage brings proper PHP templating and modern JavaScript tooling to WordPress themes. Write organized, component-based code using Laravel Blade, enjoy instant builds and CSS hot-reloading with Vite, and leverage Laravel's robust feature set through Acorn.
+## Brand
 
-[Read the docs to get started](https://roots.io/sage/docs/installation/)
+Quiet fashion store. White space, Forum for names and headings, Hanken Grotesk for UI, black on white, hairline rules. No logo: the wordmark is live text, “Bellagio Wear”.
 
-## Support us
+Full tokens, type, and component notes: [`docs/design-tokens.md`](docs/design-tokens.md). Agent orientation: [`docs/agent-context.md`](docs/agent-context.md).
 
-Roots is an independent open source org, supported only by developers like you. Your sponsorship funds [WP Packages](https://wp-packages.org/) and the entire Roots ecosystem, and keeps them independent. Support us by purchasing [Radicle](https://roots.io/radicle/) or [sponsoring us on GitHub](https://github.com/sponsors/roots) — sponsors get access to our private Discord.
+## Fonts
 
-### Sponsors
+Self-hosted woff2 in `resources/fonts/`:
 
-<a href="https://carrot.com/"><img src="https://cdn.roots.io/app/uploads/carrot.svg" alt="Carrot" height="90"></a> <a href="https://wordpress.com/"><img src="https://cdn.roots.io/app/uploads/wordpress.svg" alt="WordPress.com" height="90"></a> <a href="https://www.itineris.co.uk/"><img src="https://cdn.roots.io/app/uploads/itineris.svg" alt="Itineris" height="90"></a> <a href="https://kinsta.com/?kaid=OFDHAJIXUDIV"><img src="https://cdn.roots.io/app/uploads/kinsta.svg" alt="Kinsta" height="90"></a> <a href="https://40q.agency/"><img src="https://cdn.roots.io/app/uploads/40q.svg" alt="40Q" height="90"></a>
+- Forum 400 — wordmark, headings, product name
+- Hanken Grotesk variable, used at 400 — everything else
 
-## Community
+Latin and latin-ext files, `font-display: swap`, latin files preloaded. No Google Fonts requests.
 
-Keep track of development and community news.
+## Develop
 
-- Join us on Discord by [sponsoring us on GitHub](https://github.com/sponsors/roots)
-- Join us on [Roots Discourse](https://discourse.roots.io/)
-- Follow [@rootswp on Twitter](https://twitter.com/rootswp)
-- Follow the [Roots Blog](https://roots.io/blog/)
-- Subscribe to the [Roots Newsletter](https://roots.io/subscribe/)
+From the theme directory:
+
+```bash
+composer install
+npm install
+npm run dev
+npm run build
+```
+
+`vite.config.js` base path is `/wp-content/themes/bellagio-wear/public/build/`.
+
+## Style guide
+
+1. Log in as an administrator.
+2. Open `/style-guide/`.
+
+The page is created automatically if it is missing. Non-administrators get a 404. The page is noindex.
+
+## Sage
+
+This theme is based on [Sage](https://roots.io/sage/) by Roots.
