@@ -183,8 +183,17 @@
   margin-top: 2.5rem;
 }
 
-.site-menu__secondary .nav-link {
+.site-menu__secondary .nav-link,
+.site-menu__secondary .site-header__search-submit {
+  display: inline-flex;
+  justify-content: flex-start;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
   font-size: var(--text-sm);
+  text-align: left;
 }
 
 .site-footer {

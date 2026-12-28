@@ -143,10 +143,22 @@ function bellagio_is_overlay_header(): bool
  */
 function bellagio_fallback_menu_items(string $location): array
 {
-    $categoryUrl = static function (array $slugs): string {
+    $categoryUrl = static function (array $slugs, array $names = []): string {
         if (function_exists('get_term_by')) {
             foreach ($slugs as $slug) {
                 $term = get_term_by('slug', $slug, 'product_cat');
+
+                if ($term instanceof \WP_Term) {
+                    $link = get_term_link($term);
+
+                    if (is_string($link) && $link !== '') {
+                        return $link;
+                    }
+                }
+            }
+
+            foreach ($names as $name) {
+                $term = get_term_by('name', $name, 'product_cat');
 
                 if ($term instanceof \WP_Term) {
                     $link = get_term_link($term);
@@ -165,7 +177,7 @@ function bellagio_fallback_menu_items(string $location): array
         if (function_exists('get_page_by_path')) {
             $page = get_page_by_path($slug);
 
-            if ($page instanceof \WP_Post) {
+            if ($page instanceof \WP_Post && $page->post_status === 'publish') {
                 $link = get_permalink($page);
 
                 if (is_string($link) && $link !== '') {
@@ -174,14 +186,14 @@ function bellagio_fallback_menu_items(string $location): array
             }
         }
 
-        return home_url('/' . trim($slug, '/') . '/');
+        return '';
     };
 
-    return match ($location) {
+    $items = match ($location) {
         'primary_navigation' => [
             ['label' => __('Women', 'sage'), 'url' => $categoryUrl(['women'])],
             ['label' => __('Men', 'sage'), 'url' => $categoryUrl(['men'])],
-            ['label' => __('Accessories', 'sage'), 'url' => $categoryUrl(['accessories', 'bags-and-accessories', 'womens-bags-and-accessories'])],
+            ['label' => __('Accessories', 'sage'), 'url' => $categoryUrl(['womens-accessories', 'accessories', 'womens-bags-and-accessories', 'bags-and-accessories', 'mens-accessories'], ["Women's Accessories", 'Accessories'])],
             ['label' => __('Contact', 'sage'), 'url' => $pageUrl('contact')],
         ],
         'footer_shop' => [
@@ -196,11 +208,13 @@ function bellagio_fallback_menu_items(string $location): array
             ['label' => __('Account', 'sage'), 'url' => bellagio_account_url()],
             ['label' => __('Bag', 'sage'), 'url' => bellagio_cart_url()],
         ],
-        'footer_legal' => [
-            ['label' => __('Legal', 'sage'), 'url' => $pageUrl('legal')],
-        ],
+        'footer_legal' => array_values(array_filter([
+            ['label' => __('Privacy', 'sage'), 'url' => $pageUrl('privacy-policy') ?: $pageUrl('legal')],
+        ], static fn (array $item): bool => $item['url'] !== '')),
         default => [],
     };
+
+    return array_values(array_filter($items, static fn (array $item): bool => ($item['url'] ?? '') !== ''));
 }
 
 if (function_exists('add_action')) {

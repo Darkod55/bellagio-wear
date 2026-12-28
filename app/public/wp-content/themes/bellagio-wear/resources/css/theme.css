@@ -23,6 +23,7 @@
 @import "./theme/brand.css";
 @import "./theme/chrome.css";
 @import "./theme/product-card.css";
+@import "./theme/home.css";
 /* Outside theme/ so Blockstudio's bridgeTailwindConfig() glob does not re-emit it. */
 @import "./components/mpx-subheading.css";
 @import "./components/header-chrome.css";

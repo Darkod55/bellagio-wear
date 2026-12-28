@@ -130,7 +130,7 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
 
             return [
                 'brand' => $parsed['brand'],
-                'title' => $parsed['brand']['name'],
+                'title' => __('The collection', 'sage'),
                 'search' => $parsed['search'],
                 'total' => (int) $query->found_posts,
                 'pages' => max(1, (int) $query->max_num_pages),
@@ -159,8 +159,8 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
                 'shopUrl' => function_exists('wc_get_page_permalink')
                     ? (string) wc_get_page_permalink('shop')
                     : home_url('/shop/'),
-                'brand' => $parsed['brand']['slug'],
-                'brandName' => $parsed['brand']['name'],
+                'brand' => '',
+                'brandName' => __('The collection', 'sage'),
                 'search' => $parsed['search'],
                 'categories' => $parsed['categories'],
                 'attributes' => $parsed['attributes'],
@@ -227,11 +227,6 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
         {
             $taxQuery = [
                 'relation' => 'AND',
-                [
-                    'taxonomy' => \App\helpers()->getShopBrandTaxonomy(),
-                    'field' => 'slug',
-                    'terms' => [$parsed['brand']['slug']],
-                ],
             ];
 
             foreach ($this->buildFilterTaxQuery($parsed, []) as $clause) {
@@ -411,11 +406,6 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
 
             $taxQuery = [
                 'relation' => 'AND',
-                [
-                    'taxonomy' => \App\helpers()->getShopBrandTaxonomy(),
-                    'field' => 'slug',
-                    'terms' => [$parsed['brand']['slug']],
-                ],
             ];
             foreach ($this->buildFilterTaxQuery($parsed, $exclude) as $clause) {
                 $taxQuery[] = $clause;
@@ -492,11 +482,6 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
                 'no_found_rows' => true,
                 'tax_query' => [
                     [
-                        'taxonomy' => \App\helpers()->getShopBrandTaxonomy(),
-                        'field' => 'slug',
-                        'terms' => [$brandSlug],
-                    ],
-                    [
                         'taxonomy' => 'product_visibility',
                         'field' => 'name',
                         'terms' => ['exclude-from-catalog'],
@@ -564,10 +549,6 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
                 : home_url('/shop/');
 
             $args = [];
-            $defaultBrand = \App\helpers()->getShopBrandOptions()[0]['slug'] ?? 'kogler';
-            if ($parsed['brand']['slug'] !== $defaultBrand) {
-                $args['brand'] = $parsed['brand']['slug'];
-            }
             if ($parsed['search'] !== '') {
                 $args['s'] = $parsed['search'];
             }

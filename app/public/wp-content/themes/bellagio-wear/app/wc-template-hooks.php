@@ -223,38 +223,14 @@ remove_action('woocommerce_after_shop_loop_item_title', 'woocommerce_template_lo
 add_filter('loop_shop_columns', fn (): int => 3);
 
 /**
- * Shop brand toggle — filter main shop query by pa_brand (Kogler default).
- */
-add_action('woocommerce_product_query', function (\WP_Query $query): void {
-    if (is_admin() || ! function_exists('is_shop') || ! is_shop()) {
-        return;
-    }
-
-    $taxonomy = \App\helpers()->getShopBrandTaxonomy();
-    if (! taxonomy_exists($taxonomy)) {
-        return;
-    }
-
-    $brand = \App\helpers()->getActiveShopBrand();
-    $taxQuery = (array) $query->get('tax_query');
-    $taxQuery[] = [
-        'taxonomy' => $taxonomy,
-        'field' => 'slug',
-        'terms' => [$brand['slug']],
-    ];
-
-    $query->set('tax_query', $taxQuery);
-});
-
-/**
- * Shop page title mirrors the active brand.
+ * Shop page title for Bellagio Wear.
  */
 add_filter('woocommerce_page_title', function (string $title): string {
     if (! function_exists('is_shop') || ! is_shop()) {
         return $title;
     }
 
-    return \App\helpers()->getActiveShopBrand()['name'];
+    return __('The collection', 'sage');
 });
 
 /**

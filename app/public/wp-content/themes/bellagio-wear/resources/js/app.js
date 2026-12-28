@@ -1,5 +1,4 @@
 import Alpine from 'alpinejs';
-import { registerDistributorFinder } from './distributor-finder';
 
 window.Alpine = Alpine;
 
@@ -67,8 +66,6 @@ document.addEventListener('alpine:init', () => {
       }
     },
   }));
-
-  registerDistributorFinder(Alpine);
 
   Alpine.data('testimonials', (count = 1) => ({
     active: 0,

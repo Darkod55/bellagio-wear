@@ -15,8 +15,6 @@ The Template for displaying product archives, including the main shop page which
 
     $isShop = function_exists('is_shop') && is_shop();
     $isTaxonomy = function_exists('is_product_taxonomy') && is_product_taxonomy();
-    $activeBrand = $isShop ? \App\helpers()->getActiveShopBrand() : null;
-    $brandOptions = $isShop ? \App\helpers()->getShopBrandOptions() : [];
     $shopConfig = $isShop ? \App\Shop\ShopCatalog::instance()->getClientConfig() : null;
     $shopUrl = function_exists('wc_get_page_permalink')
       ? (string) wc_get_page_permalink('shop')
@@ -81,7 +79,7 @@ The Template for displaying product archives, including the main shop page which
 
       <div class="mpx-shop__main">
         <header class="mpx-shop__header">
-          <h1 class="mpx-shop__title" x-text="brandName">{{ kogler_title_case($activeBrand['name']) }}</h1>
+          <h1 class="mpx-shop__title">{{ __('The collection', 'sage') }}</h1>
 
           <div class="mpx-shop__header-actions">
             <button
@@ -99,23 +97,6 @@ The Template for displaying product archives, including the main shop page which
                 x-cloak
               ></span>
             </button>
-
-            <div class="mpx-shop__brand-toggle" role="group" aria-label="{{ __('Shop by brand', 'sage') }}">
-              @foreach ($brandOptions as $brand)
-                @php
-                  $isActive = $brand['slug'] === $activeBrand['slug'];
-                  $brandUrl = \App\helpers()->getShopBrandUrl($brand['slug']);
-                @endphp
-                <a
-                  href="{{ esc_url($brandUrl) }}"
-                  class="mpx-shop__brand-option{{ $isActive ? ' is-active' : '' }}"
-                  @if ($isActive) aria-current="page" @endif
-                >
-                  <span class="mpx-shop__brand-name">{{ $brand['name'] }}</span>
-                  <span class="mpx-shop__brand-subtitle">{{ $brand['subtitle'] }}</span>
-                </a>
-              @endforeach
-            </div>
           </div>
         </header>
 
