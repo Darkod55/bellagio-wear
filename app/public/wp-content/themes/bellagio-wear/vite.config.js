@@ -9,7 +9,7 @@ if (! process.env.APP_URL) {
 }
 
 export default defineConfig({
-  base: '/wp-content/themes/kogler/public/build/',
+  base: '/wp-content/themes/bellagio-wear/public/build/',
   plugins: [
     tailwindcss(),
     laravel({

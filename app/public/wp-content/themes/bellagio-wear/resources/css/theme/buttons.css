@@ -19,7 +19,9 @@
     .wp-block-button.btn > .wp-block-button__link,
     .wp-block-button[class*='btn-'] > .wp-block-button__link
   ) {
-    @apply inline-flex! items-center justify-center gap-2 font-heading font-semibold tracking-wide no-underline! shadow-none! transition-colors disabled:cursor-not-allowed disabled:opacity-50 rounded-[100px] text-center! border border-transparent;
+    @apply inline-flex! items-center justify-center gap-2 font-semibold tracking-wide no-underline! transition-colors disabled:cursor-not-allowed disabled:opacity-50 rounded-[100px] text-center! border border-transparent;
+    font-family: var(--font-heading);
+    box-shadow: none;
     padding: var(--padding-btn-y) var(--padding-btn-x) !important;
     font-size: var(--font-size-btn);
     line-height: 15px;
@@ -39,7 +41,15 @@
     button.btn-primary-alt,
     .wp-block-button.btn-primary-alt > .wp-block-button__link
   ) {
-    @apply border-primary bg-primary text-white hover:border-dark-blue hover:bg-dark-blue hover:text-white;
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+
+    &:hover {
+      border-color: var(--color-dark-blue);
+      background-color: var(--color-dark-blue);
+      color: var(--color-white);
+    }
   }
 
   :is(
@@ -47,7 +57,15 @@
     button.btn-secondary,
     .wp-block-button.btn-secondary > .wp-block-button__link
   ) {
-    @apply border-secondary bg-secondary text-black hover:border-primary hover:bg-primary hover:text-white;
+    border-color: var(--color-secondary);
+    background-color: var(--color-secondary);
+    color: var(--color-black);
+
+    &:hover {
+      border-color: var(--color-primary);
+      background-color: var(--color-primary);
+      color: var(--color-white);
+    }
   }
 
   :is(
@@ -55,7 +73,15 @@
     button.btn-tertiary,
     .wp-block-button.btn-tertiary > .wp-block-button__link
   ) {
-    @apply border-tertiary bg-tertiary text-black hover:border-primary hover:bg-primary hover:text-white;
+    border-color: var(--color-tertiary);
+    background-color: var(--color-tertiary);
+    color: var(--color-black);
+
+    &:hover {
+      border-color: var(--color-primary);
+      background-color: var(--color-primary);
+      color: var(--color-white);
+    }
   }
 
   :is(
@@ -67,7 +93,15 @@
     button.btn-outline-primary,
     .wp-block-button.btn-outline-primary > .wp-block-button__link
   ) {
-    @apply border-white bg-white text-primary hover:border-white hover:bg-transparent hover:text-white;
+    border-color: var(--color-white);
+    background-color: var(--color-white);
+    color: var(--color-primary);
+
+    &:hover {
+      border-color: var(--color-white);
+      background-color: transparent;
+      color: var(--color-white);
+    }
   }
 
   :is(
@@ -89,7 +123,12 @@
     button.btn-link-white,
     .wp-block-button.btn-link-white > .wp-block-button__link
   ) {
-    @apply text-white hover:bg-transparent hover:text-secondary;
+    color: var(--color-white);
+
+    &:hover {
+      background-color: transparent;
+      color: var(--color-secondary);
+    }
   }
 
   :is(
@@ -97,7 +136,12 @@
     button.btn-link-dark,
     .wp-block-button.btn-link-dark > .wp-block-button__link
   ) {
-    @apply text-black hover:bg-transparent hover:text-secondary;
+    color: var(--color-black);
+
+    &:hover {
+      background-color: transparent;
+      color: var(--color-secondary);
+    }
   }
 
   /**

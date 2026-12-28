@@ -1,4 +1,20 @@
-# Agent context — bootstrap playbook
+# Agent context — Bellagio Wear
+
+## Current project
+
+Bellagio Wear is a clothing shop on WooCommerce. This Sage theme is at `app/public/wp-content/themes/bellagio-wear/`.
+
+Phase 1 is the brand layer only: fonts, design tokens, base styles, Blade components, and an admin style guide. Page templates, the real header and footer, and WooCommerce overrides come later.
+
+Read `docs/design-tokens.md` for colours, type, fonts, and components. Style guide: `/style-guide/` (administrators only, noindex).
+
+The theme was started from another site (Kogler). The bootstrap playbook below, Blockstudio inventory, Fluent Forms notes, and many templates still describe that site. Do not treat those leftovers as Bellagio Wear brand rules.
+
+Stack: Sage 11.2.1, Acorn 6, Vite 8, Tailwind CSS 4, Alpine 3. Tokens live in `resources/css/theme/variables.css`, not `tailwind.config.js`.
+
+---
+
+# Inherited bootstrap playbook (Kogler starter)
 
 ## Order on a new site
 
@@ -28,9 +44,9 @@ Read docs/agent-context.md in this theme. Active identity is filled in (project,
 
 ```text
 # Required for apply
-project: Kogler
-slug: kogler
-theme_name: kogler
+project: Bellagio Wear
+slug: bellagio-wear
+theme_name: Bellagio Wear
 
 # Optional
 old_slug: kogler

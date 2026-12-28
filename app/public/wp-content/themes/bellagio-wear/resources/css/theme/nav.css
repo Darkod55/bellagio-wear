@@ -35,7 +35,8 @@
    * Primary header nav — left of actions, beside the logo (not page-centered).
    */
   .primary-nav {
-    @apply font-sans text-base font-medium text-dark-blue;
+    @apply font-sans text-base font-medium;
+    color: var(--color-dark-blue);
   }
 
   .primary-nav .menu-item-has-children {
@@ -43,7 +44,12 @@
   }
 
   .primary-nav .nav-link:not(.btn) {
-    @apply inline-flex items-center gap-1 border-0 pb-0 text-dark-blue transition-colors hover:text-primary;
+    @apply inline-flex items-center gap-1 border-0 pb-0 transition-colors;
+    color: var(--color-dark-blue);
+
+    &:hover {
+      color: var(--color-primary);
+    }
   }
 
   .primary-nav > ul > .menu-item > .nav-link .icon {
@@ -55,11 +61,11 @@
   .primary-nav .menu-item.current-menu-item > .nav-link:not(.btn),
   .primary-nav .menu-item.current-menu-ancestor > .nav-link:not(.btn),
   .primary-nav .menu-item.active > .nav-link:not(.btn) {
-    @apply text-primary;
+    color: var(--color-primary);
   }
 
   .header-menu-toggle {
-    @apply text-primary;
+    color: var(--color-primary);
   }
 
   /**
@@ -71,7 +77,12 @@
   }
 
   .header-icon-btn {
-    @apply inline-flex size-7 shrink-0 items-center justify-center bg-transparent p-0 text-black no-underline transition-colors hover:text-tertiary;
+    @apply inline-flex size-7 shrink-0 items-center justify-center bg-transparent p-0 no-underline transition-colors;
+    color: var(--color-black);
+
+    &:hover {
+      color: var(--color-tertiary);
+    }
   }
 
   .header-icon-btn .icon {
@@ -98,8 +109,10 @@
    * Desktop flyout — primary rounded panel, left-aligned under the parent.
    */
   .nav-dropdown {
-    @apply absolute left-0 top-full z-20 mt-2 w-max min-w-0 overflow-hidden p-0 shadow-none;
-    @apply rounded-surface normal-case tracking-normal;
+    @apply absolute left-0 top-full z-20 mt-2 w-max min-w-0 overflow-hidden p-0;
+    @apply normal-case tracking-normal;
+    box-shadow: none;
+    border-radius: var(--radius-surface);
     background-color: var(--site-header-bg);
     color: color-mix(in srgb, var(--color-white) 85%, transparent);
   }
@@ -178,7 +191,8 @@
   }
 
   .footer-nav__title {
-    @apply mb-4 font-heading text-sm font-bold uppercase tracking-wide;
+    @apply mb-4 text-sm font-bold uppercase tracking-wide;
+    font-family: var(--font-heading);
     color: var(--color-white);
   }
 
@@ -218,7 +232,8 @@
    * Social: light tiles on the dark footer.
    */
   .footer-social .nav-link {
-    @apply inline-flex size-10 items-center justify-center rounded-surface text-white transition-colors;
+    @apply inline-flex size-10 items-center justify-center text-white transition-colors;
+    border-radius: var(--radius-surface);
     background-color: color-mix(in srgb, var(--color-white) 12%, transparent);
 
     &:hover {

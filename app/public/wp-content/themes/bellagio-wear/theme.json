@@ -68,32 +68,24 @@
         }
       },
       "core/heading": {
-        "typography": {
-          "fontFamilies": [],
-          "fontSizes": []
-        },
         "color": {
           "background": false,
-          "text": false
+          "text": true,
+          "custom": false
         }
       },
       "core/paragraph": {
-        "typography": {
-          "fontFamilies": []
-        },
         "color": {
           "background": false,
-          "text": false
+          "text": true,
+          "custom": false
         }
       },
       "core/list": {
-        "typography": {
-          "fontFamilies": [],
-          "fontSizes": []
-        },
         "color": {
           "background": false,
-          "text": false
+          "text": true,
+          "custom": false
         }
       },
       "core/image": {
