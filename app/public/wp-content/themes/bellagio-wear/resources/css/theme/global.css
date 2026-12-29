@@ -18,7 +18,7 @@
  */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--site-chrome-height, 7rem);
+  scroll-padding-top: calc(var(--site-chrome-height, 4.5rem) + var(--site-admin-bar-height, 0px));
 }
 
 /**

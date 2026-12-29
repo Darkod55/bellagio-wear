@@ -1,5 +1,4 @@
 @php
-  $overlay = \App\bellagio_is_overlay_header();
   $cartCount = \App\bellagio_cart_count();
   $cartUrl = \App\bellagio_cart_url();
   $accountUrl = \App\bellagio_account_url();
@@ -9,7 +8,7 @@
 @endphp
 
 <header
-  class="site-header{{ $overlay ? ' site-header--overlay focus-on-dark' : '' }}"
+  class="site-header"
   x-data="siteHeader"
   @keydown.escape.window="closeMenu()"
 >

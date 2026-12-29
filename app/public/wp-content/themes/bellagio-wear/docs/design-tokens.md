@@ -135,6 +135,17 @@ Alpine is not required for these components.
 
 ---
 
+## Header and homepage
+
+The header is ink on a solid white background on every page, including Home. It stays in normal flow and uses `position: sticky; top: 0`, with a hairline `line` bottom border. When the WordPress admin bar is present, the sticky top is offset by the admin bar height. At 600px and below the admin bar scrolls away, so the sticky top returns to 0.
+
+Homepage photos keep their native portrait ratio, no wider than about 560px, and use `object-fit: contain` so the product is not cropped. Light text is never placed over those photos.
+
+- Hero: contained split layout. One `h1`, a short line, and shop links beside two or three product photos.
+- New in and Accessories: heading row and the shared product cards.
+- Feature product: one or two portrait photos beside the name, short text, WooCommerce price, and link.
+- Category: heading column beside equal product cards.
+
 ## Style guide
 
 Template: `tpl-style-guide.blade.php`. Page slug: `/style-guide/`.

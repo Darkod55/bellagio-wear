@@ -5,42 +5,36 @@
 @if (empty($home['feature_off']) && $product instanceof \WC_Product)
   @php
     $ids = array_values(array_filter(array_merge([(int) $product->get_image_id()], $product->get_gallery_image_ids())));
-    $left = $ids[0] ?? 0;
-    $right = $ids[1] ?? $left;
+    $photos = array_slice($ids, 0, 2);
     $text = $home['feature_text'] !== '' ? $home['feature_text'] : wp_strip_all_tags($product->get_short_description());
     $linkLabel = $home['feature_link'] !== '' ? $home['feature_link'] : sprintf(__('View the %s', 'sage'), $product->get_name());
-    $priceLine = \App\bellagio_product_price_line($product);
   @endphp
 
-  <section class="home-feature">
-    <div class="home-feature__photos">
-      @foreach ([$left, $right] as $photoId)
-        <div class="home-feature__photo">
-          @if ($photoId)
-            {!! wp_get_attachment_image($photoId, 'bellagio_wide', false, [
-              'class' => 'home-feature__image',
-              'alt' => $product->get_name(),
-              'sizes' => '(max-width: 51.24rem) 100vw, 50vw',
-              'loading' => 'lazy',
-            ]) !!}
-          @else
-            <div class="home-feature__placeholder" role="img" aria-label="{{ $product->get_name() }}"></div>
-          @endif
+  <section class="home-section home-feature site-shell">
+    <div class="home-feature__photos{{ count($photos) < 2 ? ' home-feature__photos--single' : '' }}">
+      @forelse ($photos as $photoId)
+        <a class="home-photo home-photo--feature" href="{{ esc_url(get_permalink($product->get_id())) }}">
+          {!! wp_get_attachment_image($photoId, 'large', false, [
+            'class' => 'home-photo__image',
+            'alt' => $product->get_name(),
+            'sizes' => '(max-width: 51.24rem) 46vw, 28vw',
+            'loading' => 'lazy',
+          ]) !!}
+        </a>
+      @empty
+        <div class="home-photo home-photo--feature">
+          <span class="home-photo__placeholder" role="img" aria-label="{{ $product->get_name() }}"></span>
         </div>
-      @endforeach
+      @endforelse
     </div>
 
-    <div class="home-feature__copy site-shell">
+    <div class="home-feature__copy">
       <h2 class="home-section__title">{{ $product->get_name() }}</h2>
-      <div class="home-feature__detail">
-        @if ($text !== '')
-          <p>{{ $text }}</p>
-        @endif
-        @if ($priceLine !== '')
-          <p class="home-feature__meta">{{ $priceLine }}</p>
-        @endif
-        <a href="{{ esc_url(get_permalink($product->get_id())) }}">{{ $linkLabel }}</a>
-      </div>
+      @if ($text !== '')
+        <p class="home-feature__text">{{ $text }}</p>
+      @endif
+      <p class="home-feature__price price">{!! $product->get_price_html() !!}</p>
+      <a class="home-feature__link" href="{{ esc_url(get_permalink($product->get_id())) }}">{{ $linkLabel }}</a>
     </div>
   </section>
 @endif

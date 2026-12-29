@@ -133,11 +133,6 @@ function bellagio_shop_url(): string
     return home_url('/shop/');
 }
 
-function bellagio_is_overlay_header(): bool
-{
-    return function_exists('is_front_page') && is_front_page();
-}
-
 /**
  * @return array<int, array{label: string, url: string}>
  */
@@ -244,7 +239,7 @@ if (function_exists('add_action')) {
 if (function_exists('add_filter')) {
     add_filter('woocommerce_add_to_cart_fragments', function (array $fragments): array {
         $count = bellagio_cart_count();
-        $fragments['span.bag-count'] = '<span class="bag-count">' . esc_html((string) $count) . '</span>';
+        $fragments['span.bag-count'] = '<span class="bag-count">'.esc_html((string) $count).'</span>';
 
         return $fragments;
     });

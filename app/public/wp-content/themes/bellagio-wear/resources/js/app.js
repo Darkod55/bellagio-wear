@@ -1350,7 +1350,7 @@ function syncSiteChromeHeight() {
   const adminBar = document.getElementById('wpadminbar');
   const preheader = document.querySelector('.preheader');
   const slot = document.querySelector('.header-bar-slot');
-  const header = document.getElementById('main-header');
+  const header = document.querySelector('.site-header') || document.getElementById('main-header');
   let adminBarHeight = 0;
   let preheaderHeight = 0;
   let height = 0;
