@@ -849,6 +849,11 @@
     color: var(--color-dark-blue);
   }
 
+  .mpx-shop__main .term-description,
+  .mpx-shop__main .woocommerce-products-header {
+    margin: 0 0 1.5rem;
+  }
+
   .mpx-shop__brand-toggle {
     display: inline-grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

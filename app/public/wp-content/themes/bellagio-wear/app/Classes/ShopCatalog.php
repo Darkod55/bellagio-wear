@@ -2,12 +2,13 @@
 
 namespace App\Shop;
 
+use WP_Error;
 use WP_Query;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_Term;
 
-if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
+if (! class_exists(__NAMESPACE__.'\\ShopCatalog')) {
     /**
      * Brand-scoped shop catalog: query, facets, HTML fragments, REST.
      */
@@ -53,9 +54,21 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
                         'type' => 'string',
                         'sanitize_callback' => 'sanitize_text_field',
                     ],
+                    'q' => [
+                        'type' => 'string',
+                        'sanitize_callback' => 'sanitize_text_field',
+                    ],
                     'product_cat' => [
                         'type' => 'string',
                         'sanitize_callback' => 'sanitize_text_field',
+                    ],
+                    'filter_cat' => [
+                        'type' => 'string',
+                        'sanitize_callback' => 'sanitize_text_field',
+                    ],
+                    'scope' => [
+                        'type' => 'string',
+                        'sanitize_callback' => 'sanitize_title',
                     ],
                     'paged' => [
                         'type' => 'integer',
@@ -66,12 +79,39 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
             ]);
         }
 
-        public function restShop(WP_REST_Request $request): WP_REST_Response
+        public function restShop(WP_REST_Request $request): WP_REST_Response|WP_Error
         {
             $params = $request->get_query_params();
-            $payload = $this->buildPayload($params);
+            $scope = sanitize_title((string) ($params['scope'] ?? ''));
+
+            if ($scope !== '' && ! $this->getScopeTerm($scope) instanceof WP_Term) {
+                return new WP_Error('bellagio_invalid_scope', __('Unknown category scope.', 'sage'), ['status' => 400]);
+            }
+
+            $payload = $this->buildPayload($params, $scope !== '' ? $scope : null);
 
             return new WP_REST_Response($payload, 200);
+        }
+
+        public function isCatalogRequest(): bool
+        {
+            return (function_exists('is_shop') && is_shop())
+                || (function_exists('is_product_category') && is_product_category());
+        }
+
+        public function currentScopeSlug(): ?string
+        {
+            if (function_exists('is_shop') && is_shop()) {
+                return null;
+            }
+
+            if (! function_exists('is_product_category') || ! is_product_category()) {
+                return null;
+            }
+
+            $term = get_queried_object();
+
+            return $term instanceof WP_Term ? $term->slug : null;
         }
 
         /**
@@ -80,11 +120,11 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
          */
         public function applyMainQueryFilters(WP_Query $query): void
         {
-            if (is_admin() || ! function_exists('is_shop') || ! is_shop()) {
+            if (is_admin() || ! $this->isCatalogRequest()) {
                 return;
             }
 
-            $parsed = $this->parseRequest($_GET); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            $parsed = $this->parseRequest($this->currentRequestParams(), $this->currentScopeSlug());
 
             if ($parsed['search'] !== '') {
                 $query->set('s', $parsed['search']);
@@ -103,12 +143,12 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
         /**
          * Force shop catalog A–Z by title (Woo default is menu_order / date).
          *
-         * @param array<string, mixed> $args
+         * @param  array<string, mixed>  $args
          * @return array<string, mixed>
          */
         public function catalogOrderingArgs(array $args): array
         {
-            if (! function_exists('is_shop') || ! is_shop()) {
+            if (! $this->isCatalogRequest()) {
                 return $args;
             }
 
@@ -119,18 +159,18 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
         }
 
         /**
-         * @param array<string, mixed> $params
+         * @param  array<string, mixed>  $params
          * @return array<string, mixed>
          */
-        public function buildPayload(array $params): array
+        public function buildPayload(array $params, ?string $scope = null): array
         {
-            $parsed = $this->parseRequest($params);
+            $parsed = $this->parseRequest($params, $scope);
             $query = $this->queryProducts($parsed);
             $facets = $this->getFacets($parsed);
 
             return [
                 'brand' => $parsed['brand'],
-                'title' => __('The collection', 'sage'),
+                'title' => $this->catalogTitle($parsed),
                 'search' => $parsed['search'],
                 'total' => (int) $query->found_posts,
                 'pages' => max(1, (int) $query->max_num_pages),
@@ -151,16 +191,19 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
          */
         public function getClientConfig(): array
         {
-            $parsed = $this->parseRequest($_GET); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            $scope = $this->currentScopeSlug();
+            $parsed = $this->parseRequest($this->currentRequestParams(), $scope);
             $facets = $this->getFacets($parsed);
 
             return [
-                'endpoint' => esc_url_raw(rest_url(self::REST_NAMESPACE . self::REST_ROUTE)),
-                'shopUrl' => function_exists('wc_get_page_permalink')
-                    ? (string) wc_get_page_permalink('shop')
-                    : home_url('/shop/'),
+                'endpoint' => esc_url_raw(rest_url(self::REST_NAMESPACE.self::REST_ROUTE)),
+                'shopUrl' => $this->catalogBaseUrl($parsed),
+                'baseUrl' => $this->catalogBaseUrl($parsed),
+                'scope' => $parsed['scope'],
+                'searchParam' => $parsed['scope'] !== '' ? 'q' : 's',
+                'categoryParam' => $parsed['scope'] !== '' ? 'filter_cat' : 'product_cat',
                 'brand' => '',
-                'brandName' => __('The collection', 'sage'),
+                'brandName' => $this->catalogTitle($parsed),
                 'search' => $parsed['search'],
                 'categories' => $parsed['categories'],
                 'attributes' => $parsed['attributes'],
@@ -171,23 +214,48 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
         }
 
         /**
-         * @param array<string, mixed> $params
+         * @return array<string, mixed>
+         */
+        public function currentRequestParams(): array
+        {
+            $params = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+            if (! isset($params['paged']) && ! isset($params['page'])) {
+                $paged = (int) get_query_var('paged');
+                if ($paged > 1) {
+                    $params['paged'] = $paged;
+                }
+            }
+
+            return $params;
+        }
+
+        /**
+         * @param  array<string, mixed>  $params
          * @return array{
          *   brand: array{slug: string, name: string, subtitle: string},
          *   search: string,
          *   categories: string[],
          *   attributes: array<string, string[]>,
-         *   paged: int
+         *   paged: int,
+         *   scope: string
          * }
          */
-        public function parseRequest(array $params): array
+        public function parseRequest(array $params, ?string $scope = null): array
         {
             $brandSlug = sanitize_title((string) ($params['brand'] ?? ''));
             $brand = \App\helpers()->getActiveShopBrandFromSlug($brandSlug);
+            $scope = $scope !== null ? sanitize_title($scope) : sanitize_title((string) ($params['scope'] ?? ''));
 
-            $search = sanitize_text_field((string) ($params['s'] ?? ''));
+            if ($scope !== '' && ! $this->getScopeTerm($scope) instanceof WP_Term) {
+                $scope = '';
+            }
 
-            $categories = $this->parseSlugList($params['product_cat'] ?? '');
+            $searchKey = $scope !== '' ? 'q' : 's';
+            $categoryKey = $scope !== '' ? 'filter_cat' : 'product_cat';
+            $search = sanitize_text_field((string) ($params[$searchKey] ?? ''));
+            $categories = $this->parseSlugList($params[$categoryKey] ?? '');
+            $categories = $this->constrainCategoriesToScope($categories, $scope);
 
             $attributes = [];
             foreach ($this->getAttributeMaps() as $name => $taxonomy) {
@@ -211,6 +279,7 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
                 'categories' => $categories,
                 'attributes' => $attributes,
                 'paged' => $paged,
+                'scope' => $scope,
             ];
         }
 
@@ -228,6 +297,11 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
             $taxQuery = [
                 'relation' => 'AND',
             ];
+
+            $scopeClause = $this->scopeTaxClause($parsed);
+            if ($scopeClause !== null) {
+                $taxQuery[] = $scopeClause;
+            }
 
             foreach ($this->buildFilterTaxQuery($parsed, []) as $clause) {
                 $taxQuery[] = $clause;
@@ -273,10 +347,12 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
          */
         public function getFacets(array $parsed): array
         {
-            $brandProductIds = $this->getBrandProductIds($parsed['brand']['slug']);
+            $brandProductIds = $this->getBrandProductIds($parsed['brand']['slug'], $parsed['scope']);
 
             $categories = [];
-            if ($brandProductIds !== []) {
+            if ($parsed['scope'] !== '') {
+                $categories = $this->scopedCategoryFacets($parsed, $brandProductIds);
+            } elseif ($brandProductIds !== []) {
                 $catTerms = wp_get_object_terms($brandProductIds, 'product_cat', [
                     'orderby' => 'name',
                     'order' => 'ASC',
@@ -355,7 +431,7 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
          *   attributes: array<string, string[]>,
          *   paged: int
          * } $parsed
-         * @param string[] $exclude Attribute names or 'product_cat' to omit from the query
+         * @param  string[]  $exclude  Attribute names or 'product_cat' to omit from the query
          * @return array<int, array<string, mixed>>
          */
         private function buildFilterTaxQuery(array $parsed, array $exclude): array
@@ -368,6 +444,7 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
                     'field' => 'slug',
                     'terms' => $parsed['categories'],
                     'operator' => 'IN',
+                    'include_children' => true,
                 ];
             }
 
@@ -407,6 +484,10 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
             $taxQuery = [
                 'relation' => 'AND',
             ];
+            $scopeClause = $this->scopeTaxClause($parsed);
+            if ($scopeClause !== null) {
+                $taxQuery[] = $scopeClause;
+            }
             foreach ($this->buildFilterTaxQuery($parsed, $exclude) as $clause) {
                 $taxQuery[] = $clause;
             }
@@ -472,22 +553,33 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
         /**
          * @return int[]
          */
-        private function getBrandProductIds(string $brandSlug): array
+        private function getBrandProductIds(string $brandSlug, string $scope = ''): array
         {
+            $taxQuery = [
+                [
+                    'taxonomy' => 'product_visibility',
+                    'field' => 'name',
+                    'terms' => ['exclude-from-catalog'],
+                    'operator' => 'NOT IN',
+                ],
+            ];
+
+            if ($scope !== '') {
+                $taxQuery[] = [
+                    'taxonomy' => 'product_cat',
+                    'field' => 'slug',
+                    'terms' => [$scope],
+                    'include_children' => true,
+                ];
+            }
+
             $ids = get_posts([
                 'post_type' => 'product',
                 'post_status' => 'publish',
                 'posts_per_page' => -1,
                 'fields' => 'ids',
                 'no_found_rows' => true,
-                'tax_query' => [
-                    [
-                        'taxonomy' => 'product_visibility',
-                        'field' => 'name',
-                        'terms' => ['exclude-from-catalog'],
-                        'operator' => 'NOT IN',
-                    ],
-                ],
+                'tax_query' => $taxQuery,
             ]);
 
             return is_array($ids) ? array_map('absint', $ids) : [];
@@ -511,7 +603,7 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
         }
 
         /**
-         * @param mixed $value
+         * @param  mixed  $value
          * @return string[]
          */
         private function parseSlugList($value): array
@@ -544,16 +636,16 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
          */
         public function buildUrl(array $parsed): string
         {
-            $shopUrl = function_exists('wc_get_page_permalink')
-                ? (string) wc_get_page_permalink('shop')
-                : home_url('/shop/');
+            $shopUrl = $this->catalogBaseUrl($parsed);
+            $searchKey = $parsed['scope'] !== '' ? 'q' : 's';
+            $categoryKey = $parsed['scope'] !== '' ? 'filter_cat' : 'product_cat';
 
             $args = [];
             if ($parsed['search'] !== '') {
-                $args['s'] = $parsed['search'];
+                $args[$searchKey] = $parsed['search'];
             }
             if ($parsed['categories'] !== []) {
-                $args['product_cat'] = implode(',', $parsed['categories']);
+                $args[$categoryKey] = implode(',', $parsed['categories']);
             }
             foreach ($parsed['attributes'] as $name => $slugs) {
                 if ($slugs !== []) {
@@ -570,8 +662,8 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
         public function renderProductsHtml(WP_Query $query): string
         {
             if ((int) $query->found_posts < 1) {
-                return '<p class="mpx-shop__empty woocommerce-info">' .
-                    esc_html__('No products were found matching your selection.', 'sage') .
+                return '<p class="mpx-shop__empty woocommerce-info">'.
+                    esc_html__('No products were found matching your selection.', 'sage').
                     '</p>';
             }
 
@@ -631,6 +723,155 @@ if (! class_exists(__NAMESPACE__ . '\\ShopCatalog')) {
                 'current' => $current,
                 'total' => $total,
             ])->render();
+        }
+
+        private function getScopeTerm(string $scope): ?WP_Term
+        {
+            if ($scope === '') {
+                return null;
+            }
+
+            $term = get_term_by('slug', $scope, 'product_cat');
+
+            return $term instanceof WP_Term ? $term : null;
+        }
+
+        /**
+         * @param  array<string, mixed>  $parsed
+         */
+        private function catalogTitle(array $parsed): string
+        {
+            $term = $this->getScopeTerm((string) ($parsed['scope'] ?? ''));
+
+            return $term instanceof WP_Term ? $term->name : __('The collection', 'sage');
+        }
+
+        /**
+         * @param  array<string, mixed>  $parsed
+         */
+        private function catalogBaseUrl(array $parsed): string
+        {
+            $term = $this->getScopeTerm((string) ($parsed['scope'] ?? ''));
+
+            if ($term instanceof WP_Term) {
+                $link = get_term_link($term);
+
+                if (is_string($link) && $link !== '') {
+                    return $link;
+                }
+            }
+
+            return function_exists('wc_get_page_permalink')
+                ? (string) wc_get_page_permalink('shop')
+                : home_url('/shop/');
+        }
+
+        /**
+         * @param  string[]  $categories
+         * @return string[]
+         */
+        private function constrainCategoriesToScope(array $categories, string $scope): array
+        {
+            if ($scope === '' || $categories === []) {
+                return $scope === '' ? $categories : [];
+            }
+
+            $scopeTerm = $this->getScopeTerm($scope);
+
+            if (! $scopeTerm instanceof WP_Term) {
+                return [];
+            }
+
+            $allowed = [];
+
+            foreach ($categories as $slug) {
+                $term = get_term_by('slug', $slug, 'product_cat');
+
+                if (! $term instanceof WP_Term) {
+                    continue;
+                }
+
+                if ((int) $term->term_id === (int) $scopeTerm->term_id) {
+                    continue;
+                }
+
+                if (term_is_ancestor_of((int) $scopeTerm->term_id, (int) $term->term_id, 'product_cat')) {
+                    $allowed[] = $term->slug;
+                }
+            }
+
+            return array_values(array_unique($allowed));
+        }
+
+        /**
+         * @param  array<string, mixed>  $parsed
+         * @return array<string, mixed>|null
+         */
+        private function scopeTaxClause(array $parsed): ?array
+        {
+            $scope = (string) ($parsed['scope'] ?? '');
+
+            if ($scope === '') {
+                return null;
+            }
+
+            return [
+                'taxonomy' => 'product_cat',
+                'field' => 'slug',
+                'terms' => [$scope],
+                'include_children' => true,
+            ];
+        }
+
+        /**
+         * Direct children of the current category. Leaf categories return none.
+         *
+         * @param  array<string, mixed>  $parsed
+         * @param  int[]  $productIds
+         * @return array<int, array{slug: string, name: string, count: int}>
+         */
+        private function scopedCategoryFacets(array $parsed, array $productIds): array
+        {
+            $scopeTerm = $this->getScopeTerm((string) ($parsed['scope'] ?? ''));
+
+            if (! $scopeTerm instanceof WP_Term || $productIds === []) {
+                return [];
+            }
+
+            $children = get_terms([
+                'taxonomy' => 'product_cat',
+                'parent' => (int) $scopeTerm->term_id,
+                'hide_empty' => false,
+                'orderby' => 'name',
+                'order' => 'ASC',
+            ]);
+
+            if (! is_array($children) || $children === []) {
+                return [];
+            }
+
+            $counts = $this->countTermsForFacet($parsed, 'product_cat', null);
+            $rows = [];
+
+            foreach ($children as $term) {
+                if (! $term instanceof WP_Term || $term->slug === 'uncategorized') {
+                    continue;
+                }
+
+                $count = $counts[$term->slug] ?? 0;
+
+                if ($count < 1 && ! in_array($term->slug, $parsed['categories'], true)) {
+                    continue;
+                }
+
+                $rows[] = [
+                    'slug' => $term->slug,
+                    'name' => $term->name,
+                    'count' => $count,
+                ];
+            }
+
+            return $rows;
         }
     }
 

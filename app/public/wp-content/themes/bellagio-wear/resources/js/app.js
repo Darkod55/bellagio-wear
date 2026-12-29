@@ -714,6 +714,10 @@ document.addEventListener('alpine:init', () => {
     return {
       endpoint: config.endpoint || '',
       shopUrl: config.shopUrl || '',
+      baseUrl: config.baseUrl || config.shopUrl || '',
+      scope: config.scope || '',
+      searchParam: config.searchParam || 's',
+      categoryParam: config.categoryParam || 'product_cat',
       brand: config.brand || 'kogler',
       brandName: config.brandName || '',
       search: config.search || '',
@@ -868,11 +872,14 @@ document.addEventListener('alpine:init', () => {
       buildParams() {
         const params = new URLSearchParams();
         params.set('brand', ctx.brand);
+        if (ctx.scope) {
+          params.set('scope', ctx.scope);
+        }
         if (ctx.search.trim() !== '') {
-          params.set('s', ctx.search.trim());
+          params.set(ctx.searchParam, ctx.search.trim());
         }
         if (ctx.categories.length) {
-          params.set('product_cat', ctx.categories.join(','));
+          params.set(ctx.categoryParam, ctx.categories.join(','));
         }
         Object.entries(ctx.attributes).forEach(([name, slugs]) => {
           if (Array.isArray(slugs) && slugs.length) {
@@ -946,8 +953,8 @@ document.addEventListener('alpine:init', () => {
       onPopState() {
         const params = new URLSearchParams(window.location.search);
         ctx.brand = params.get('brand') || ctx.brand;
-        ctx.search = params.get('s') || '';
-        ctx.categories = (params.get('product_cat') || '')
+        ctx.search = params.get(ctx.searchParam) || '';
+        ctx.categories = (params.get(ctx.categoryParam) || '')
           .split(',')
           .map((s) => s.trim())
           .filter(Boolean);
@@ -960,7 +967,7 @@ document.addEventListener('alpine:init', () => {
         });
         // Also pick any other known attribute query keys from current facets
         params.forEach((value, key) => {
-          if (['brand', 's', 'product_cat', 'paged', 'page'].includes(key)) return;
+          if (['brand', 's', 'q', 'product_cat', 'filter_cat', 'scope', 'paged', 'page'].includes(key)) return;
           if (! attrs[key] && value) {
             attrs[key] = value.split(',').map((s) => s.trim()).filter(Boolean);
           }

@@ -5,11 +5,10 @@
  *
  * Action/filter hooks used for WooCommerce functions/templates.
  *
- * @package WooCommerce/Templates
  * @version 2.1.0
  */
 
- namespace App;
+namespace App;
 
 // remove_filter('body_class', 'wc_body_class');
 // remove_filter('post_class', 'wc_product_post_class', 20);
@@ -238,7 +237,10 @@ add_filter('woocommerce_page_title', function (string $title): string {
  * Custom AJAX pagination replaces Woo’s default pager on the shop page.
  */
 add_action('wp', function (): void {
-    if (! function_exists('is_shop') || ! is_shop()) {
+    $catalog = (function_exists('is_shop') && is_shop())
+        || (function_exists('is_product_category') && is_product_category());
+
+    if (! $catalog) {
         return;
     }
 
@@ -248,10 +250,14 @@ add_action('wp', function (): void {
 });
 
 /**
- * Category / attribute archives: clean header + product grid only.
+ * Other product taxonomies: clean header + product grid only.
  */
 add_action('wp', function (): void {
     if (! function_exists('is_product_taxonomy') || ! is_product_taxonomy()) {
+        return;
+    }
+
+    if (function_exists('is_product_category') && is_product_category()) {
         return;
     }
 
