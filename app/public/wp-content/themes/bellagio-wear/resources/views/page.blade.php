@@ -21,15 +21,15 @@
   @endphp
 
   @if ($isWooPage)
-    <div class="woocommerce-site p-clamp">
-      <div class="container">
-        <header class="woocommerce-products-header">
-          <h1 class="woocommerce-products-header__title page-title">{{ kogler_title_case($pageTitle) }}</h1>
-        </header>
-        @php(the_content())
-      </div>
+    <div class="woocommerce-site site-shell">
+      <header class="woocommerce-products-header">
+        <h1 class="woocommerce-products-header__title page-title">{{ kogler_title_case($pageTitle) }}</h1>
+      </header>
+      @php(the_content())
     </div>
   @else
-    @php(the_content())
+    <div class="site-shell">
+      @php(the_content())
+    </div>
   @endif
 @endsection

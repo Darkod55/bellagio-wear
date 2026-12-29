@@ -2,7 +2,7 @@
 
 @section('content')
   <section class="p-clamp-xl bg-dark-blue text-white bs-block">
-    <div class="container">
+    <div class="site-shell">
       <div class="mpx-subheading text-white mb-4">
         <p>{{ __('404', 'sage') }}</p>
       </div>
@@ -12,7 +12,7 @@
   </section>
 
   <section class="p-clamp-xl">
-    <div class="container">
+    <div class="site-shell">
       <p class="mb-8 max-w-xl">
         {{ __('The page you are looking for may have been moved, renamed, or is no longer available.', 'sage') }}
       </p>

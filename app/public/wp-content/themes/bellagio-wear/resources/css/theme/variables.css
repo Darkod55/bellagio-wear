@@ -30,6 +30,9 @@
   --color-stone: #ecedee;      /* background behind product photos */
   --color-error: #9b2c1f;
   --color-focus: #4a6e9c;
+  --color-primary: #161514;    /* leftover Woo buttons map to ink */
+  --color-dark-blue: #161514;
+  --color-black: #161514;
 
   --font-display: "Forum", "Times New Roman", serif;
   --font-sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -71,7 +74,7 @@
   --spacing-grid-min: 18.75rem;         /* 300: grid column minimum */
   --spacing-footer-before: 7.5rem;      /* 120: space above footer */
   --spacing-footer-inside: 3rem;        /* 48: footer inner padding */
-  --width-shell: 120rem;                /* 1920: padded content cap */
+  --width-shell: 80rem;                 /* 1280: shared page container */
 
   /**
    * Inherited Kogler layout tokens. Not part of the Bellagio palette.
@@ -80,7 +83,7 @@
   --spacing-clamp-inline: 24px;
   --spacing-clamp-block: 65px;
   --spacing-clamp-block-xl: 90px;
-  --width-container: 1300px;
+  --width-container: 80rem;             /* same as --width-shell */
   --width-content: 1000px;
   --padding-surface: 20px;
   --padding-surface-lg: 30px;

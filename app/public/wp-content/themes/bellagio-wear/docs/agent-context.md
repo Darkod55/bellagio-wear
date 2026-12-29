@@ -4,7 +4,7 @@
 
 Bellagio Wear is a clothing shop on WooCommerce. This Sage theme is at `app/public/wp-content/themes/bellagio-wear/`.
 
-Phase 1 is the brand layer: fonts, design tokens, base styles, Blade components, and an admin style guide. Phase 2 adds the shared header and footer, product cards, and the homepage. The header is solid white and sticky on every page. Homepage sections use native meta fields on the front page, with catalogue defaults when those fields are empty.
+Phase 1 is the brand layer: fonts, design tokens, base styles, Blade components, and an admin style guide. Phase 2 adds the shared header and footer, product cards, and the homepage. The header is solid white and sticky on every page. Page contents sit in a centred 1280px container. Homepage sections use native meta fields on the front page, with catalogue defaults when those fields are empty.
 
 Read `docs/design-tokens.md` for colours, type, fonts, and components. Style guide: `/style-guide/` (administrators only, noindex).
 

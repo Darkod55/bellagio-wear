@@ -8,6 +8,7 @@
 @layer components {
   .woocommerce-site {
     color: var(--color-black);
+    padding-block: 2.5rem 0;
   }
 
   .woocommerce-products-header {

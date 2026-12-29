@@ -475,7 +475,7 @@ function bellagio_home_context(?int $pageId = null): array
     if ($category && ($categoryId > 0 || $categoryPool === [])) {
         $categoryPool = bellagio_home_candidate_items(['category' => $category->slug], 240);
     }
-    $categoryProducts = $category ? bellagio_products_by_ids(bellagio_home_pick_ids($categoryPool, 3, $used)) : [];
+    $categoryProducts = $category ? bellagio_products_by_ids(bellagio_home_pick_ids($categoryPool, 4, $used)) : [];
     if (! $categoryOff) {
         $used = bellagio_home_mark_used($used, array_map(static fn ($product) => $product->get_id(), $categoryProducts));
     }

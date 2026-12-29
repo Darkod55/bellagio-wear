@@ -73,8 +73,11 @@
  * Fixed-width, centered container.
  */
 @utility container {
+  box-sizing: border-box;
+  width: 100%;
   margin-inline: auto;
-  max-width: var(--width-container);
+  max-width: var(--width-shell);
+  padding-inline: var(--spacing-gutter);
 }
 
 /**

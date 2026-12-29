@@ -128,6 +128,13 @@
   display: none !important;
 }
 
+@media (width >= 64rem) {
+  .mpx-shop__main ul.products,
+  .mpx-shop__main .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
 @media (width < 51.25rem) {
   .product-grid,
   .woocommerce ul.products,

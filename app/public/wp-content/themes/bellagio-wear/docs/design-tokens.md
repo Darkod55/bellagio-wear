@@ -97,7 +97,7 @@ Tokens:
 | `--spacing-grid-y-phone` | `2rem` (32px) |
 | `--spacing-footer-before` | `7.5rem` (120px) |
 | `--spacing-footer-inside` | `3rem` (48px) |
-| `--width-shell` | `120rem` (1920px). Cap for padded chrome and grids. |
+| `--width-shell` | `80rem` (1280px). Shared container for header contents, footer contents, homepage, shop, and other pages. |
 
 `--radius-*: initial` and `--shadow-*: initial` keep corners square and surfaces flat.
 
@@ -129,7 +129,7 @@ Anonymous Blade components in `resources/views/components/`. Extra attributes pa
 | `x-disclosure` | Native `<details>`, 52px summary, hairline on top, plus that rotates 45° when open |
 | `x-product-image` | 4:5, stone background, `object-fit: cover`, required alt, explicit width and height. Hover scale 1.025 over 900ms with `ease-brand`. Accepts an attachment ID, registered size, `sizes`, loading and fetch priority. |
 | `x-product-card` | Whole card is one link: 4:5 image, name, WooCommerce price, muted colour names or “Sold out”. |
-| `x-product-grid` | `repeat(auto-fill, minmax(300px, 1fr))`. Phone: 2 columns. `shop` uses the 56px shop row gap. |
+| `x-product-grid` | Homepage rows use 4 columns inside the container. Phone: 2 columns. `shop` uses the 56px shop row gap. Shop and category grids use 3 columns beside the sidebar at desktop widths. |
 
 Alpine is not required for these components.
 
@@ -138,6 +138,8 @@ Alpine is not required for these components.
 ## Header and homepage
 
 The header is ink on a solid white background on every page, including Home. It stays in normal flow and uses `position: sticky; top: 0`, with a hairline `line` bottom border. When the WordPress admin bar is present, the sticky top is offset by the admin bar height. At 600px and below the admin bar scrolls away, so the sticky top returns to 0.
+
+Header and footer backgrounds and hairlines span the full width. Their contents, the homepage, shop, product, cart, checkout, and account pages sit in the centred `--width-shell` container, with `--spacing-gutter` on smaller screens.
 
 Homepage photos keep their native portrait ratio, no wider than about 560px, and use `object-fit: contain` so the product is not cropped. Light text is never placed over those photos.
 
@@ -161,7 +163,9 @@ The style guide uses `layouts/style-guide.blade.php` so phase 1 can be reviewed 
 These Kogler layout hooks remain so leftover templates do not lose spacing:
 
 - `--spacing-clamp-inline`, `--spacing-clamp-block`, `--spacing-clamp-block-xl`
-- `--width-container`, `--width-content`
+- `--width-container` now matches `--width-shell`
+- `--width-content`
+- `--color-primary`, `--color-dark-blue`, and `--color-black` map to ink so existing WooCommerce buttons and fields stay visible
 - `--padding-surface`, `--padding-surface-lg`
 - `--padding-btn-*`, `--font-size-*`
 
