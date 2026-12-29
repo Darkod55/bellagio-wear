@@ -149,6 +149,9 @@ add_action('save_post_page', function ($post_id) {
  * is installed, and only on a Brand Page set to Goliath Steel.
  */
 add_action('acf/init', function () {
+    // Previous site field groups are no longer registered.
+    return;
+
     if (! function_exists('acf_add_local_field_group')) {
         return;
     }

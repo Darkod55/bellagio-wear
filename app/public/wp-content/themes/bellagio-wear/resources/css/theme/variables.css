@@ -30,6 +30,9 @@
   --color-stone: #ecedee;      /* background behind product photos */
   --color-error: #9b2c1f;
   --color-focus: #4a6e9c;
+  --color-primary: #161514;    /* leftover Woo buttons map to ink */
+  --color-dark-blue: #161514;
+  --color-black: #161514;
 
   --font-display: "Forum", "Times New Roman", serif;
   --font-sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -56,6 +59,23 @@
   --spacing-section: clamp(5rem, 8.33vw, 7.5rem);          /* 80 to 120 */
   --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
 
+  --text-menu-phone: 2.375rem;          /* 38: phone menu links */
+  --text-menu-phone--line-height: 1.15;
+  --text-wordmark-footer: 1.625rem;     /* 26: footer wordmark */
+  --text-wordmark-footer--line-height: 1.2;
+  --spacing-header: 4.5rem;             /* 72: header height */
+  --spacing-nav-gap: 1.75rem;           /* 28: header link gap */
+  --spacing-card: 0.875rem;             /* 14: gap under card image */
+  --spacing-grid-x: 0.5rem;             /* 8: grid column gap */
+  --spacing-grid-y: 2.5rem;             /* 40: grid row gap */
+  --spacing-grid-y-shop: 3.5rem;        /* 56: shop grid row gap */
+  --spacing-grid-x-phone: 0.25rem;      /* 4: phone grid column gap */
+  --spacing-grid-y-phone: 2rem;         /* 32: phone grid row gap */
+  --spacing-grid-min: 18.75rem;         /* 300: grid column minimum */
+  --spacing-footer-before: 7.5rem;      /* 120: space above footer */
+  --spacing-footer-inside: 3rem;        /* 48: footer inner padding */
+  --width-shell: 80rem;                 /* 1280: shared page container */
+
   /**
    * Inherited Kogler layout tokens. Not part of the Bellagio palette.
    * Left in place so existing section utilities keep working.
@@ -63,7 +83,7 @@
   --spacing-clamp-inline: 24px;
   --spacing-clamp-block: 65px;
   --spacing-clamp-block-xl: 90px;
-  --width-container: 1300px;
+  --width-container: 80rem;             /* same as --width-shell */
   --width-content: 1000px;
   --padding-surface: 20px;
   --padding-surface-lg: 30px;

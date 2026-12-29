@@ -120,9 +120,15 @@ if (!class_exists('App\WPQueries\WPQueries')) {
          */
         private function preSearchPage($query)
         {
-            $query->set('post_type', ['post', 'page', 'product']);
-            $query->set('orderby', 'post_type');
-            $query->set('order', 'ASC');
+            $requestedType = isset($_GET['post_type']) ? sanitize_key(wp_unslash($_GET['post_type'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+            if ($requestedType === 'product') {
+                $query->set('post_type', 'product');
+            } else {
+                $query->set('post_type', ['post', 'page', 'product']);
+                $query->set('orderby', 'post_type');
+                $query->set('order', 'ASC');
+            }
             $query->set('posts_per_page', -1);
             // preMainQuery disables SQL_CALC_FOUND_ROWS site-wide; turn it
             // back on so the search template can read found_posts.

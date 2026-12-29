@@ -5,11 +5,10 @@
  *
  * Action/filter hooks used for WooCommerce functions/templates.
  *
- * @package WooCommerce/Templates
  * @version 2.1.0
  */
 
- namespace App;
+namespace App;
 
 // remove_filter('body_class', 'wc_body_class');
 // remove_filter('post_class', 'wc_product_post_class', 20);
@@ -35,11 +34,11 @@ remove_action('woocommerce_before_main_content', 'woocommerce_output_content_wra
 remove_action('woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10);
 
 add_action('woocommerce_before_main_content', function () {
-    echo '<div class="woocommerce-site p-clamp"><div class="container">';
+    echo '<div class="woocommerce-site site-shell">';
 }, 10);
 
 add_action('woocommerce_after_main_content', function () {
-    echo '</div></div>';
+    echo '</div>';
 }, 10);
 
 /**
@@ -223,38 +222,14 @@ remove_action('woocommerce_after_shop_loop_item_title', 'woocommerce_template_lo
 add_filter('loop_shop_columns', fn (): int => 3);
 
 /**
- * Shop brand toggle — filter main shop query by pa_brand (Kogler default).
- */
-add_action('woocommerce_product_query', function (\WP_Query $query): void {
-    if (is_admin() || ! function_exists('is_shop') || ! is_shop()) {
-        return;
-    }
-
-    $taxonomy = \App\helpers()->getShopBrandTaxonomy();
-    if (! taxonomy_exists($taxonomy)) {
-        return;
-    }
-
-    $brand = \App\helpers()->getActiveShopBrand();
-    $taxQuery = (array) $query->get('tax_query');
-    $taxQuery[] = [
-        'taxonomy' => $taxonomy,
-        'field' => 'slug',
-        'terms' => [$brand['slug']],
-    ];
-
-    $query->set('tax_query', $taxQuery);
-});
-
-/**
- * Shop page title mirrors the active brand.
+ * Shop page title for Bellagio Wear.
  */
 add_filter('woocommerce_page_title', function (string $title): string {
     if (! function_exists('is_shop') || ! is_shop()) {
         return $title;
     }
 
-    return \App\helpers()->getActiveShopBrand()['name'];
+    return __('The collection', 'sage');
 });
 
 /**
@@ -262,7 +237,10 @@ add_filter('woocommerce_page_title', function (string $title): string {
  * Custom AJAX pagination replaces Woo’s default pager on the shop page.
  */
 add_action('wp', function (): void {
-    if (! function_exists('is_shop') || ! is_shop()) {
+    $catalog = (function_exists('is_shop') && is_shop())
+        || (function_exists('is_product_category') && is_product_category());
+
+    if (! $catalog) {
         return;
     }
 
@@ -272,10 +250,14 @@ add_action('wp', function (): void {
 });
 
 /**
- * Category / attribute archives: clean header + product grid only.
+ * Other product taxonomies: clean header + product grid only.
  */
 add_action('wp', function (): void {
     if (! function_exists('is_product_taxonomy') || ! is_product_taxonomy()) {
+        return;
+    }
+
+    if (function_exists('is_product_category') && is_product_category()) {
         return;
     }
 

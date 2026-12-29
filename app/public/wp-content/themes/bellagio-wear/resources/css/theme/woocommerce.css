@@ -8,6 +8,7 @@
 @layer components {
   .woocommerce-site {
     color: var(--color-black);
+    padding-block: 2.5rem 0;
   }
 
   .woocommerce-products-header {
@@ -847,6 +848,11 @@
     font-weight: 700;
     line-height: 1.15;
     color: var(--color-dark-blue);
+  }
+
+  .mpx-shop__main .term-description,
+  .mpx-shop__main .woocommerce-products-header {
+    margin: 0 0 1.5rem;
   }
 
   .mpx-shop__brand-toggle {

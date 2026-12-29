@@ -21,6 +21,9 @@
 @import "./theme/posts.css";
 @import "./theme/global.css";
 @import "./theme/brand.css";
+@import "./theme/chrome.css";
+@import "./theme/product-card.css";
+@import "./theme/home.css";
 /* Outside theme/ so Blockstudio's bridgeTailwindConfig() glob does not re-emit it. */
 @import "./components/mpx-subheading.css";
 @import "./components/header-chrome.css";
@@ -28,7 +31,7 @@
 @source inline("text-white text-ink text-ink-soft text-muted text-disabled text-field text-line text-stone text-error text-focus");
 @source inline("bg-white bg-ink bg-ink-soft bg-muted bg-disabled bg-field bg-line bg-stone bg-error bg-focus");
 @source inline("border-white border-ink border-field border-line border-stone");
-@source inline("font-display font-sans text-sm text-button text-base text-h3 text-h2 text-product text-h1 text-wordmark");
+@source inline("font-display font-sans text-sm text-button text-base text-h3 text-h2 text-product text-h1 text-wordmark text-menu-phone text-wordmark-footer");
 @source inline("px-gutter py-section nav:flex");
 /* Inherited Kogler colour / font utilities. Tokens for these names were reset. */
 @source inline("text-primary text-secondary text-tertiary text-teal text-gray text-light text-dark-blue text-light-blue text-dark-gray text-black text-white text-goliath-silver text-goliath-green text-goliath-chrome text-outdoor-amber");

@@ -136,11 +136,15 @@ add_action('after_setup_theme', function () {
      * @link https://developer.wordpress.org/reference/functions/register_nav_menus/
      */
     register_nav_menus([
-        'primary_navigation' => __('Primary Navigation', 'sage'),
+        'primary_navigation' => __('Header', 'sage'),
+        'footer_shop' => __('Footer — Shop', 'sage'),
+        'footer_help' => __('Footer — Help', 'sage'),
+        'footer_account' => __('Footer — Account', 'sage'),
+        'footer_legal' => __('Footer — Legal', 'sage'),
         'preheader_navigation' => __('Preheader Navigation', 'sage'),
         'footer_navigation' => __('Footer — Information', 'sage'),
         'services_navigation' => __('Footer — Services', 'sage'),
-        'legal_navigation' => __('Footer — Legal', 'sage'),
+        'legal_navigation' => __('Footer — Legal (legacy)', 'sage'),
         'social_navigation' => __('Social Navigation', 'sage'),
     ]);
 

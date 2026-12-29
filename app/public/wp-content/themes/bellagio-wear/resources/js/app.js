@@ -1,10 +1,71 @@
 import Alpine from 'alpinejs';
-import { registerDistributorFinder } from './distributor-finder';
 
 window.Alpine = Alpine;
 
 document.addEventListener('alpine:init', () => {
-  registerDistributorFinder(Alpine);
+  Alpine.data('siteHeader', () => ({
+    menuOpen: false,
+    searchOpen: false,
+
+    openMenu() {
+      this.menuOpen = true;
+      this.searchOpen = false;
+      document.body.classList.add('menu-open');
+      this.$nextTick(() => {
+        this.focusables()[0]?.focus();
+      });
+    },
+
+    closeMenu() {
+      if (! this.menuOpen) {
+        return;
+      }
+
+      this.menuOpen = false;
+      document.body.classList.remove('menu-open');
+      this.$nextTick(() => {
+        this.$refs.menuButton?.focus();
+      });
+    },
+
+    toggleSearch() {
+      this.searchOpen = ! this.searchOpen;
+
+      if (this.searchOpen) {
+        this.$nextTick(() => this.$refs.searchField?.focus());
+      }
+    },
+
+    focusables() {
+      const panel = this.$refs.menuPanel;
+
+      if (! panel) {
+        return [];
+      }
+
+      return [...panel.querySelectorAll('a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => ! el.hasAttribute('disabled') && el.getClientRects().length > 0);
+    },
+
+    trapFocus(event) {
+      const items = this.focusables();
+
+      if (items.length === 0) {
+        return;
+      }
+
+      const first = items[0];
+      const last = items[items.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (! event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    },
+  }));
 
   Alpine.data('testimonials', (count = 1) => ({
     active: 0,
@@ -653,6 +714,10 @@ document.addEventListener('alpine:init', () => {
     return {
       endpoint: config.endpoint || '',
       shopUrl: config.shopUrl || '',
+      baseUrl: config.baseUrl || config.shopUrl || '',
+      scope: config.scope || '',
+      searchParam: config.searchParam || 's',
+      categoryParam: config.categoryParam || 'product_cat',
       brand: config.brand || 'kogler',
       brandName: config.brandName || '',
       search: config.search || '',
@@ -807,11 +872,14 @@ document.addEventListener('alpine:init', () => {
       buildParams() {
         const params = new URLSearchParams();
         params.set('brand', ctx.brand);
+        if (ctx.scope) {
+          params.set('scope', ctx.scope);
+        }
         if (ctx.search.trim() !== '') {
-          params.set('s', ctx.search.trim());
+          params.set(ctx.searchParam, ctx.search.trim());
         }
         if (ctx.categories.length) {
-          params.set('product_cat', ctx.categories.join(','));
+          params.set(ctx.categoryParam, ctx.categories.join(','));
         }
         Object.entries(ctx.attributes).forEach(([name, slugs]) => {
           if (Array.isArray(slugs) && slugs.length) {
@@ -885,8 +953,8 @@ document.addEventListener('alpine:init', () => {
       onPopState() {
         const params = new URLSearchParams(window.location.search);
         ctx.brand = params.get('brand') || ctx.brand;
-        ctx.search = params.get('s') || '';
-        ctx.categories = (params.get('product_cat') || '')
+        ctx.search = params.get(ctx.searchParam) || '';
+        ctx.categories = (params.get(ctx.categoryParam) || '')
           .split(',')
           .map((s) => s.trim())
           .filter(Boolean);
@@ -899,7 +967,7 @@ document.addEventListener('alpine:init', () => {
         });
         // Also pick any other known attribute query keys from current facets
         params.forEach((value, key) => {
-          if (['brand', 's', 'product_cat', 'paged', 'page'].includes(key)) return;
+          if (['brand', 's', 'q', 'product_cat', 'filter_cat', 'scope', 'paged', 'page'].includes(key)) return;
           if (! attrs[key] && value) {
             attrs[key] = value.split(',').map((s) => s.trim()).filter(Boolean);
           }
@@ -1289,7 +1357,7 @@ function syncSiteChromeHeight() {
   const adminBar = document.getElementById('wpadminbar');
   const preheader = document.querySelector('.preheader');
   const slot = document.querySelector('.header-bar-slot');
-  const header = document.getElementById('main-header');
+  const header = document.querySelector('.site-header') || document.getElementById('main-header');
   let adminBarHeight = 0;
   let preheaderHeight = 0;
   let height = 0;
